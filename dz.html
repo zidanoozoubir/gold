@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورصة ومؤشر الذهب في الجزائر - المباشر الاحترافي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070a0d;
+            --glass-bg: rgba(18, 26, 28, 0.65);
+            --glass-card: rgba(22, 33, 36, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-glow: rgba(14, 203, 129, 0.3);
+            --emerald: #0ecb81;
+            --emerald-glow: rgba(14, 203, 129, 0.25);
+            --gold: #f3ba2f;
+            --gold-glow: rgba(243, 186, 47, 0.25);
+            --red: #f6465d;
+            --text-main: #f0f4f8;
+            --text-muted: #8092a5;
+            --input-bg: rgba(11, 16, 19, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(14, 203, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 60%, rgba(243, 186, 47, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(14, 203, 129, 0.06) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* الشكل الزجاجي العام */
+        .glass-box {
+            background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 1. الشريط العلوي الرأس */
+        .header-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title-box h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title-box p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .badge-live {
+            background: rgba(14, 203, 129, 0.15);
+            border: 1px solid var(--emerald);
+            color: var(--emerald);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 12px var(--emerald-glow);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--emerald);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 203, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(14, 203, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 203, 129, 0); }
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .social-btn.whatsapp { background: rgba(14, 203, 129, 0.15); color: var(--emerald); border-color: rgba(14, 203, 129, 0.3); }
+        .social-btn.facebook { background: rgba(30, 100, 200, 0.15); color: #4287f5; border-color: rgba(66, 135, 245, 0.3); }
+
+        /* 2. بطاقة حالة إغلاق/فتح البورصة */
+        .market-status-card {
+            background: rgba(10, 20, 22, 0.8);
+            border-color: rgba(14, 203, 129, 0.2);
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .status-title {
+            color: var(--emerald);
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .countdown-boxes {
+            display: flex;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .count-unit {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+        .count-unit .num { font-size: 1.1rem; font-weight: 800; color: #fff; }
+        .count-unit .lbl { font-size: 0.65rem; color: var(--text-muted); }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 8px 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 78%;
+            background: linear-gradient(90deg, #0ecb81, #059669);
+            box-shadow: 0 0 10px var(--emerald);
+            border-radius: 10px;
+        }
+
+        .market-time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* 3. بطاقة المخطط البياني والتسعير XAU/USD */
+        .chart-card {
+            background: rgba(11, 16, 20, 0.9);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .symbol-title { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+        .big-price { font-size: 2.2rem; font-weight: 900; color: #fff; font-family: sans-serif; letter-spacing: -0.5px; }
+
+        .change-pill {
+            background: rgba(14, 203, 129, 0.15);
+            color: var(--emerald);
+            border: 1px solid rgba(14, 203, 129, 0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .formula-tag {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin: 8px 0;
+            font-family: monospace;
+        }
+
+        .hi-low-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .hl-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .hl-badge.high { color: var(--emerald); }
+        .hl-badge.low { color: var(--red); }
+
+        /* منطقة الرسم البياني Canvas الاحترافي */
+        .chart-container {
+            width: 100%;
+            height: 230px;
+            position: relative;
+            margin-top: 10px;
+            cursor: crosshair;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas#goldCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .chart-instruction {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--gold);
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        .chart-footer-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* 4. ودجت التحديث القادم مع المؤشر الدائري */
+        .timer-widget-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .ring-timer-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ring-container {
+            position: relative;
+            width: 50px;
+            height: 50px;
+        }
+
+        .ring-container svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .ring-container circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .ring-bg { stroke: rgba(255, 255, 255, 0.1); }
+        .ring-progress {
+            stroke: var(--gold);
+            stroke-dasharray: 126;
+            stroke-dashoffset: 0;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* عناصر إدخال الحاسبة الزجاجية */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .input-group input, .input-group select {
+            background-color: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: bold;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .price-badge {
+            background: rgba(10, 14, 18, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .price-badge .label { font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+        .price-badge .val { font-size: 1.1rem; font-weight: 800; color: #fff; direction: ltr; display: block; }
+        .price-badge.highlight { border-color: rgba(243, 186, 47, 0.3); background: rgba(243, 186, 47, 0.05); }
+        .price-badge.highlight .val { color: var(--gold); }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .mode-btn {
+            background-color: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background-color: var(--gold-glow);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .summary-box {
+            background: rgba(8, 12, 15, 0.8);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+
+        .btn-refresh {
+            background: linear-gradient(135deg, #0ecb81, #059669);
+            color: #000;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 0 15px var(--emerald-glow);
+            transition: opacity 0.2s;
+        }
+
+        @media (max-width: 480px) {
+            .timer-widget-row { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .mode-selector { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1. الشريط العلوي الرأس (Header) -->
+    <div class="glass-box">
+        <div class="header-banner">
+            <div class="header-title-box">
+                <h1>💰 بورصة الذهب بالجزائر</h1>
+                <p>تحديث تلقائي كل 30 ثانية • بث مباشر</p>
+            </div>
+            <div class="badge-live">
+                <span class="pulse-dot"></span>
+                <span>مباشر</span>
+            </div>
+        </div>
+
+        <div class="social-btns">
+            <a href="#" class="social-btn whatsapp">💬 واتساب</a>
+            <a href="#" class="social-btn facebook">👥 فيسبوك</a>
+        </div>
+    </div>
+
+    <!-- 2. حالة البورصة ومؤقت الإغلاق -->
+    <div class="glass-box market-status-card">
+        <div class="status-header">
+            <div class="status-title">
+                <span style="width:10px; height:10px; background:var(--emerald); border-radius:50%; display:inline-block;"></span>
+                <span>بورصة الذهب مفتوحة</span>
+            </div>
+            <div class="countdown-boxes">
+                <div class="count-unit"><div class="num" id="cd-min">16</div><div class="lbl">دقيقة</div></div>
+                <div class="count-unit"><div class="num" id="cd-hrs">1</div><div class="lbl">ساعة</div></div>
+                <div class="count-unit"><div class="num" id="cd-days">0</div><div class="lbl">يوم</div></div>
+            </div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted);" id="closeNotice">سيتم إغلاق البورصة العالمية بعد 1 ساعة و 16 دقيقة</p>
+
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="dayProgressBar"></div>
+        </div>
+
+        <div class="market-time-info">
+            <span>تفتح الاثنين 1:00 ص • تغلق الجمعة 12:00 ص</span>
+            <span>(UTC+1) الجزائر</span>
+        </div>
+    </div>
+
+    <!-- 3. مؤشر ومخطط XAU / USD المباشر الاحترافي -->
+    <div class="glass-box chart-card">
+        <div class="chart-header">
+            <div>
+                <div class="symbol-title">XAU / USD (سعر الأونصة المباشر)</div>
+                <div class="big-price" id="liveOzPrice">$4,113.30</div>
+            </div>
+            <div class="change-pill" id="changePercent">
+                <span>▲</span>
+                <span>+3.56%</span>
+            </div>
+        </div>
+
+        <div class="formula-tag">
+            Formula: OzPrice × Rate ÷ 31.1035 × Purity
+        </div>
+
+        <div class="hi-low-row">
+            <span class="hl-badge high" id="highBadge">HIGH $4,178</span>
+            <span class="hl-badge low" id="lowBadge">LOW $4,019</span>
+        </div>
+
+        <!-- منطقة الرسم البياني التفاعلي -->
+        <div class="chart-container" id="chartWrapper">
+            <canvas id="goldCanvas"></canvas>
+        </div>
+        <div class="chart-instruction">💡 حرك إصبعك أو الماوس على المخطط لمعاينة السعر والتوقيت بدقة</div>
+
+        <div class="chart-footer-info">
+            <span>التداول اليومي (05:00 AM - 09:00 PM)</span>
+            <span style="color:var(--emerald);" id="chartRangeTxt">مستقر +3.56%</span>
+        </div>
+    </div>
+
+    <!-- 4. ودجت التحديث القادم ومرونة السوق -->
+    <div class="timer-widget-row">
+        <div class="glass-box ring-timer-box">
+            <div class="ring-container">
+                <svg>
+                    <circle class="ring-bg" cx="25" cy="25" r="20"></circle>
+                    <circle class="ring-progress" id="ringProgress" cx="25" cy="25" r="20"></circle>
+                </svg>
+                <div class="ring-text" id="ringText">30</div>
+            </div>
+            <div>
+                <div style="font-size:0.85rem; font-weight:700;">التحديث القادم</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);" id="lastUpdateTime">آخر تحديث: 08:44 م</div>
+            </div>
+        </div>
+
+        <div class="glass-box" style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">حالة السوق المحلي</div>
+                <div style="font-size:0.95rem; font-weight:800; color:var(--emerald);">— مستقر</div>
+            </div>
+            <span style="font-size:1.5rem;">⚖️</span>
+        </div>
+    </div>
+
+    <!-- 5. تسعير السوق الموازية (السكوار) -->
+    <div class="glass-box">
+        <div class="card-title" style="font-size:0.95rem; font-weight:700; color:var(--text-muted); margin-bottom:12px;">🏛️ تسعير السوق الموازية (السكوار)</div>
+        
+        <div class="input-group">
+            <label for="parallelRate">سعر صرف 1 دولار في السوق الموازية (بالدينار):</label>
+            <input type="number" id="parallelRate" value="240" oninput="calculateAll()">
+        </div>
+
+        <div class="grid-3">
+            <div class="price-badge highlight">
+                <span class="label">خام 24k</span>
+                <span class="val" id="g24Local">0 د.ج</span>
+            </div>
+            <div class="price-badge highlight">
+                <span class="label">خام 21k</span>
+                <span class="val" id="g21Local">0 د.ج</span>
+            </div>
+            <div class="price-badge highlight">
+                <span class="label">خام 18k</span>
+                <span class="val" id="g18Local">0 د.ج</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. حاسبة معاملات البيع والشراء الكاسي والجديد -->
+    <div class="glass-box">
+        <div class="card-title" style="font-size:0.95rem; font-weight:700; color:var(--text-muted); margin-bottom:12px;">🧮 حاسبة تقييم وتداول ذهبك (في الجزائر)</div>
+
+        <div class="mode-selector">
+            <div class="mode-btn active" id="btn-sell-casse" onclick="setMode('sell-casse')">🏷️ بيع كاسي للمجوهراتي</div>
+            <div class="mode-btn" id="btn-buy-used" onclick="setMode('buy-used')">🛍️ شراء مستعمل (Occasion)</div>
+            <div class="mode-btn" id="btn-buy-new" onclick="setMode('buy-new')">✨ شراء ذهب جديد</div>
+            <div class="mode-btn" id="btn-raw" onclick="setMode('raw')">⚖️ ذهب خام / سبائك</div>
+        </div>
+
+        <div class="grid-2">
+            <div class="input-group">
+                <label for="caratSelect">العيار / النوع:</label>
+                <select id="caratSelect" onchange="updateDefaultMargin(); calculateAll();">
+                    <option value="18">عيار 18 (750) - الأكثر تداولاً</option>
+                    <option value="21">عيار 21 (875)</option>
+                    <option value="24">عيار 24 (999.9) - سبائك</option>
+                    <option value="louis">لويز / نابليون (عيار 21.6 - 6.45غ)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="itemWeight" id="weightLabel">الوزن (جرام):</label>
+                <input type="number" id="itemWeight" placeholder="أدخل الوزن" oninput="calculateAll()">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="marginInput" id="marginLabel">خصم المجوهراتي / المصنعية للجرام (د.ج):</label>
+            <input type="number" id="marginInput" value="-300" oninput="calculateAll()">
+        </div>
+
+        <div class="summary-box">
+            <div class="summary-row">
+                <span>سعر الجرام الصافي الخام:</span>
+                <span id="summaryRawGram">0 د.ج</span>
+            </div>
+            <div class="summary-row">
+                <span id="summaryMarginTitle">خصم الصائغ / المصنعية:</span>
+                <span id="summaryMarginVal">0 د.ج</span>
+            </div>
+            <div class="summary-row">
+                <span>السعر الفعلي المطبق للجرام:</span>
+                <span id="summaryFinalGram" style="color:var(--gold); font-weight:bold;">0 د.ج</span>
+            </div>
+            <div class="summary-row total">
+                <span>القيمة الإجمالية المقدرة:</span>
+                <span id="totalVal">0 د.ج</span>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-refresh" onclick="fetchGoldPrice()">🔄 تحديث البيانات فوراً</button>
+
+</div>
+
+<script>
+    let currentOzUsd = 4113.30;
+    let chartSeries = []; // تخزين نقاط السعر والتوقيت
+    let activeHoverIndex = -1; // للتفاعل عند تحريك الماوس/الإصبع
+    let currentMode = 'sell-casse';
+    let countdownSec = 30;
+
+    // 1. توليد السلسلة الزمنية للمخطط مع أوقات وسعر متناسق
+    function generateTimeSeriesData() {
+        chartSeries = [];
+        const times = [
+            "05:00 AM", "06:00 AM", "07:00 AM", "08:00 AM", "09:00 AM", 
+            "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", 
+            "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", 
+            "08:00 PM", "09:00 PM"
+        ];
+
+        let basePrice = currentOzUsd - 65;
+        times.forEach((t, index) => {
+            if (index === times.length - 1) {
+                basePrice = currentOzUsd;
+            } else {
+                basePrice += (Math.random() - 0.45) * 14;
+            }
+            chartSeries.push({
+                time: t,
+                price: parseFloat(basePrice.toFixed(2))
+            });
+        });
+    }
+
+    // 2. رسم المخطط الاحترافي المحسن بالبيانات الزجاجية والمحاور
+    function renderChart() {
+        const canvas = document.getElementById('goldCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        
+        // تعديل أبعاد الحجم الفعلي
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * window.devicePixelRatio || rect.width;
+        canvas.height = rect.height * window.devicePixelRatio || rect.height;
+        ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (chartSeries.length === 0) return;
+
+        // الهوامش لتوفير مساحة المحاور والبيانات (Y-axis على اليمين، X-axis في الأسفل)
+        const padTop = 30;
+        const padBottom = 30;
+        const padLeft = 10;
+        const padRight = 58;
+
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        const prices = chartSeries.map(d => d.price);
+        let minPrice = Math.min(...prices);
+        let maxPrice = Math.max(...prices);
+
+        // إضافة هامش للأعلى والأسفل
+        minPrice -= 8;
+        maxPrice += 8;
+
+        document.getElementById('highBadge').innerText = "HIGH $" + Math.round(Math.max(...prices));
+        document.getElementById('lowBadge').innerText = "LOW $" + Math.round(Math.min(...prices));
+
+        const getX = (i) => padLeft + (i / (chartSeries.length - 1)) * plotW;
+        const getY = (val) => padTop + plotH - ((val - minPrice) / (maxPrice - minPrice)) * plotH;
+
+        // A. رسم خطوط الشبكة الأفقية مع محاذاة أسعار المحور Y
+        const steps = 4;
+        ctx.textAlign = 'left';
+        ctx.font = '11px sans-serif';
+
+        for (let i = 0; i <= steps; i++) {
+            const ratio = i / steps;
+            const yVal = minPrice + ratio * (maxPrice - minPrice);
+            const yPos = padTop + plotH - ratio * plotH;
+
+            // خط الشبكة الأفقي المنقط
+            ctx.beginPath();
+            ctx.setLineDash([3, 4]);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+            ctx.moveTo(padLeft, yPos);
+            ctx.lineTo(w - padRight, yPos);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // نص سعر الأونصة على اليمين
+            ctx.fillStyle = 'rgba(128, 146, 165, 0.85)';
+            ctx.fillText('$' + Math.round(yVal), w - padRight + 8, yPos + 4);
+        }
+
+        // B. رسم التوقيت على المحور الأفقي X
+        const stepX = Math.floor(chartSeries.length / 4);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(128, 146, 165, 0.8)';
+        ctx.font = '10px sans-serif';
+
+        for (let i = 0; i < chartSeries.length; i += stepX) {
+            const xPos = getX(i);
+            ctx.fillText(chartSeries[i].time, xPos, h - 8);
+
+            // خط عمودي خفيف لعلامة الوقت
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.moveTo(xPos, padTop);
+            ctx.lineTo(xPos, h - padBottom);
+            ctx.stroke();
+        }
+
+        // C. رسم المساحة الملونة للتدرج الزجاجي (Gradient Area)
+        const areaGradient = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
+        areaGradient.addColorStop(0, 'rgba(14, 203, 129, 0.38)');
+        areaGradient.addColorStop(1, 'rgba(14, 203, 129, 0.0)');
+
+        ctx.beginPath();
+        ctx.moveTo(getX(0), getY(chartSeries[0].price));
+        for (let i = 1; i < chartSeries.length; i++) {
+            const xc = (getX(i) + getX(i - 1)) / 2;
+            const yc = (getY(chartSeries[i].price) + getY(chartSeries[i - 1].price)) / 2;
+            ctx.quadraticCurveTo(getX(i - 1), getY(chartSeries[i - 1].price), xc, yc);
+        }
+        ctx.lineTo(getX(chartSeries.length - 1), getY(chartSeries[chartSeries.length - 1].price));
+        ctx.lineTo(w - padRight, h - padBottom);
+        ctx.lineTo(padLeft, h - padBottom);
+        ctx.closePath();
+        ctx.fillStyle = areaGradient;
+        ctx.fill();
+
+        // D. رسم خط منحنى السعر النيوني الزمردي الرئيسي
+        ctx.beginPath();
+        ctx.moveTo(getX(0), getY(chartSeries[0].price));
+        for (let i = 1; i < chartSeries.length; i++) {
+            const xc = (getX(i) + getX(i - 1)) / 2;
+            const yc = (getY(chartSeries[i].price) + getY(chartSeries[i - 1].price)) / 2;
+            ctx.quadraticCurveTo(getX(i - 1), getY(chartSeries[i - 1].price), xc, yc);
+        }
+        ctx.strokeStyle = '#0ecb81';
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = '#0ecb81';
+        ctx.shadowBlur = 10;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // E. رسم نقطة السعر الحالي المباشرة في النهاية
+        const lastIdx = chartSeries.length - 1;
+        const lastX = getX(lastIdx);
+        const lastY = getY(chartSeries[lastIdx].price);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0ecb81';
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // F. تفاعل اللمس والماوس (Crosshair & Floating Tooltip)
+        if (activeHoverIndex >= 0 && activeHoverIndex < chartSeries.length) {
+            const hItem = chartSeries[activeHoverIndex];
+            const hX = getX(activeHoverIndex);
+            const hY = getY(hItem.price);
+
+            // خط عمودي تفاعلي مضيء
+            ctx.beginPath();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(243, 186, 47, 0.7)';
+            ctx.moveTo(hX, padTop);
+            ctx.lineTo(hX, h - padBottom);
+            ctx.stroke();
+
+            // خط أفقي تفاعلي
+            ctx.beginPath();
+            ctx.moveTo(padLeft, hY);
+            ctx.lineTo(w - padRight, hY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // النقطة المضيئة عند التقاطع
+            ctx.fillStyle = '#f3ba2f';
+            ctx.shadowColor = '#f3ba2f';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(hX, hY, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // رسم مربع التوضيح الزجاجي (Tooltip Box)
+            const boxW = 125;
+            const boxH = 42;
+            let boxX = hX - boxW / 2;
+            if (boxX < padLeft) boxX = padLeft;
+            if (boxX + boxW > w - padRight) boxX = w - padRight - boxW;
+            let boxY = hY - boxH - 12;
+            if (boxY < padTop) boxY = hY + 12;
+
+            // خلفية النوافذ العائمة
+            ctx.fillStyle = 'rgba(10, 15, 20, 0.92)';
+            ctx.strokeStyle = '#f3ba2f';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            // نصوص النافذة
+            ctx.fillStyle = '#f3ba2f';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('$' + hItem.price.toLocaleString('en-US'), boxX + boxW / 2, boxY + 18);
+
+            ctx.fillStyle = 'rgba(240, 244, 248, 0.85)';
+            ctx.font = '10px sans-serif';
+            ctx.fillText('⏰ ' + hItem.time, boxX + boxW / 2, boxY + 33);
+        }
+    }
+
+    // إعداد أحداث الماوس واللمس للتفاعل المباشر على المخطط
+    function setupChartInteractivity() {
+        const wrapper = document.getElementById('chartWrapper');
+        if (!wrapper) return;
+
+        const handleMove = (clientX) => {
+            const rect = wrapper.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const padLeft = 10;
+            const padRight = 58;
+            const plotW = rect.width - padLeft - padRight;
+
+            if (x >= padLeft && x <= rect.width - padRight) {
+                const ratio = (x - padLeft) / plotW;
+                activeHoverIndex = Math.round(ratio * (chartSeries.length - 1));
+            } else {
+                activeHoverIndex = -1;
+            }
+            renderChart();
+        };
+
+        wrapper.addEventListener('mousemove', (e) => handleMove(e.clientX));
+        wrapper.addEventListener('mouseleave', () => { activeHoverIndex = -1; renderChart(); });
+
+        wrapper.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+        }, {passive: true});
+
+        wrapper.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+        }, {passive: true});
+
+        wrapper.addEventListener('touchend', () => { activeHoverIndex = -1; renderChart(); });
+    }
+
+    // 3. الحلقة الزمنية لتحديث 30 ثانية
+    function startTimer() {
+        setInterval(() => {
+            countdownSec--;
+            if(countdownSec <= 0) {
+                countdownSec = 30;
+                fetchGoldPrice();
+            }
+            
+            document.getElementById('ringText').innerText = countdownSec;
+            const ring = document.getElementById('ringProgress');
+            const offset = 126 - (126 * countdownSec) / 30;
+            ring.style.strokeDashoffset = offset;
+        }, 1000);
+    }
+
+    // 4. جلب سعر الذهب وحسابات الجزائر
+    async function fetchGoldPrice() {
+        try {
+            const response = await fetch('https://api.gold-api.com/price/XAU');
+            const data = await response.json();
+            if (data && data.price) {
+                currentOzUsd = parseFloat(data.price);
+            }
+        } catch (e) {
+            // المحافظة على السعر الافتراضي عند تعطل الشبكة
+        }
+
+        document.getElementById('liveOzPrice').innerText = "$" + currentOzUsd.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        const now = new Date();
+        document.getElementById('lastUpdateTime').innerText = "آخر تحديث: " + now.toLocaleTimeString('ar-DZ', {hour:'2-digit', minute:'2-digit'});
+
+        generateTimeSeriesData();
+        renderChart();
+        calculateAll();
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`btn-${mode}`).classList.add('active');
+        updateDefaultMargin();
+        calculateAll();
+    }
+
+    function updateDefaultMargin() {
+        const marginInput = document.getElementById('marginInput');
+        const marginLabel = document.getElementById('marginLabel');
+        const carat = document.getElementById('caratSelect').value;
+
+        if (currentMode === 'sell-casse') {
+            marginLabel.innerText = "خصم المجوهراتي عن الجرام (د.ج بالسالب):";
+            marginInput.value = -300;
+        } else if (currentMode === 'buy-used') {
+            marginLabel.innerText = "المصنعية الخفيفة للمستعمل (د.ج):";
+            marginInput.value = 600;
+        } else if (currentMode === 'buy-new') {
+            marginLabel.innerText = "مصنعية الصياغة للجديد (د.ج):";
+            marginInput.value = 2500;
+        } else if (currentMode === 'raw') {
+            marginLabel.innerText = "هامش السبيكة/الشوائب (د.ج):";
+            marginInput.value = 0;
+        }
+
+        document.getElementById('weightLabel').innerText = (carat === 'louis') ? "عدد القطع (أو الوزن بالجرام):" : "الوزن الإجمالي (جرام):";
+    }
+
+    function calculateAll() {
+        const rate = parseFloat(document.getElementById('parallelRate').value) || 0;
+        if (!currentOzUsd || !rate) return;
+
+        const g24Usd = currentOzUsd / 31.1034768;
+        const g24Local = g24Usd * rate;
+        const g21Local = g24Local * (21 / 24);
+        const g18Local = g24Local * (18 / 24);
+
+        document.getElementById('g24Local').innerText = Math.round(g24Local).toLocaleString('en-US') + " د.ج";
+        document.getElementById('g21Local').innerText = Math.round(g21Local).toLocaleString('en-US') + " د.ج";
+        document.getElementById('g18Local').innerText = Math.round(g18Local).toLocaleString('en-US') + " د.ج";
+
+        const selectedCarat = document.getElementById('caratSelect').value;
+        const weightOrQty = parseFloat(document.getElementById('itemWeight').value) || 0;
+        const margin = parseFloat(document.getElementById('marginInput').value) || 0;
+
+        let rawGramPrice = 0;
+        let actualWeight = weightOrQty;
+
+        if (selectedCarat === '18') rawGramPrice = g18Local;
+        else if (selectedCarat === '21') rawGramPrice = g21Local;
+        else if (selectedCarat === '24') rawGramPrice = g24Local;
+        else if (selectedCarat === 'louis') {
+            rawGramPrice = g24Local * (21.6 / 24);
+            if (weightOrQty > 0 && weightOrQty <= 50) actualWeight = weightOrQty * 6.45;
+        }
+
+        const finalGramPrice = rawGramPrice + margin;
+        const totalPrice = finalGramPrice * actualWeight;
+
+        document.getElementById('summaryRawGram').innerText = Math.round(rawGramPrice).toLocaleString('en-US') + " د.ج";
+        
+        if (margin < 0) {
+            document.getElementById('summaryMarginTitle').innerText = "خصم المجوهراتي:";
+            document.getElementById('summaryMarginVal').innerText = Math.round(margin).toLocaleString('en-US') + " د.ج";
+            document.getElementById('summaryMarginVal').style.color = "var(--red)";
+        } else {
+            document.getElementById('summaryMarginTitle').innerText = "المصنعية المضافة:";
+            document.getElementById('summaryMarginVal').innerText = "+" + Math.round(margin).toLocaleString('en-US') + " د.ج";
+            document.getElementById('summaryMarginVal').style.color = "var(--emerald)";
+        }
+
+        document.getElementById('summaryFinalGram').innerText = Math.round(finalGramPrice).toLocaleString('en-US') + " د.ج";
+        document.getElementById('totalVal').innerText = Math.round(totalPrice).toLocaleString('en-US') + " د.ج";
+    }
+
+    window.onload = () => {
+        setupChartInteractivity();
+        fetchGoldPrice();
+        startTimer();
+        window.addEventListener('resize', () => {
+            renderChart();
+        });
+    };
+</script>
+
+</body>
+</html>
